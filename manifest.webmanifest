@@ -1,0 +1,9 @@
+{
+  "name": "SHAYA 3D Racing",
+  "short_name": "SHAYA Racing",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07101e",
+  "theme_color": "#07101e",
+  "icons": [{"src":"./shaya-icon.png","sizes":"512x512","type":"image/png"}]
+}
