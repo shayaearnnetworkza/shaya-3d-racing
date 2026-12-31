@@ -48,8 +48,15 @@ h1{font-size:clamp(36px,8vw,64px);line-height:.9;margin:14px 0;font-style:italic
 </aside>
 <div id="bottom"><div class="panel"><span style="color:#ffc94d">♫</span><select id="music" style="width:145px;margin:0"><option value="0">Neon Highway</option><option value="1">Midnight Run</option><option value="2">Turbo Pulse</option><option value="3">Sunset Drive</option></select><button class="btn" id="musicToggle">▶</button></div></div>
 <div class="controls"><div class="pad"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button></div><div class="pad"><button class="ctrl" data-key="brake">▼</button><button class="ctrl gas" data-key="gas">▲</button></div></div>
-<div id="overlay"><div class="card"><img src="./shaya-icon.png" alt="SHAYA racing badge"><h1>SHAYA<br><span>3D RACING</span></h1><p>Choose from 30 vehicles, visit the workshop, tune your ride and hit the road in a real-time 3D driving world.</p><button class="big" id="start">START ENGINE</button><p class="muted">Use landscape mode on mobile for the best view. Audio starts after tapping Start.</p></div></div>
+<div id="overlay"><div class="card"><img src="./shaya-icon.png" alt="SHAYA racing badge"><h1>SHAYA<br><span>3D RACING</span></h1><p>Choose from 30 vehicles, visit the workshop, tune your ride and hit the road in a real-time 3D driving world.</p><button class="big" id="start" type="button" onclick="window.__shayaStart()">START ENGINE</button><p class="muted">Use landscape mode on mobile for the best view. Audio starts after tapping Start.</p></div></div>
 <div id="toast"></div>
+<script>
+window.__shayaStart = function () {
+  var overlay = document.getElementById('overlay');
+  if (overlay) overlay.classList.add('hidden');
+  window.dispatchEvent(new Event('shaya-start'));
+};
+</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const $=id=>document.getElementById(id),sceneRoot=$('scene');
